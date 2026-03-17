@@ -88,3 +88,6 @@ backend/storage/docs/
 
 # Local backups
 backup_before_cleanup_*.sql
+.codex_tmp/
+.pydeps/
+.env

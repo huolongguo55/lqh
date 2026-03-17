@@ -154,6 +154,9 @@ services:
       VITE_AGENT_PROXY_TARGET: http://agents:8001
       VITE_WS_BASE_URL: /ws/alerts
       VITE_WS_PROXY_TARGET: http://backend-spring:8080
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+      WATCHPACK_POLLING: "true"
     ports:
       - "${FRONTEND_SPRING_PORT:-3100}:3000"
     volumes:

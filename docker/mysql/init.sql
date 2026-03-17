@@ -378,7 +378,11 @@ INSERT INTO `system_settings` (`id`, `category`, `setting_key`, `base_url`, `mod
 SET @student_a_past_1 = DATE_SUB(CURDATE(), INTERVAL 60 DAY);
 SET @student_a_past_2 = DATE_SUB(CURDATE(), INTERVAL 28 DAY);
 SET @student_a_past_3 = DATE_SUB(CURDATE(), INTERVAL 8 DAY);
+SET @student_a_past_4 = DATE_SUB(CURDATE(), INTERVAL 20 DAY);
+SET @student_a_past_5 = DATE_SUB(CURDATE(), INTERVAL 12 DAY);
 SET @student_b_past_1 = DATE_SUB(CURDATE(), INTERVAL 5 DAY);
+SET @student_b_past_2 = DATE_SUB(CURDATE(), INTERVAL 18 DAY);
+SET @student_b_past_3 = DATE_SUB(CURDATE(), INTERVAL 9 DAY);
 SET @student_a_future_1 = DATE_ADD(CURDATE(), INTERVAL 1 DAY);
 SET @student_b_future_1 = DATE_ADD(CURDATE(), INTERVAL 2 DAY);
 
@@ -415,7 +419,11 @@ INSERT INTO `appointments` (`id`, `student_id`, `doctor_id`, `department_id`, `d
 (3, 1, 1, 1, @student_a_past_3, '10:00', 'completed', '鼻塞、打喷嚏、眼痒', 'A003', TIMESTAMP(DATE_SUB(@student_a_past_3, INTERVAL 1 DAY), '16:00:00'), TIMESTAMP(DATE_SUB(@student_a_past_3, INTERVAL 1 DAY), '16:08:00'), NULL, TIMESTAMP(@student_a_past_3, '10:25:00'), NULL, NULL, '门诊完成'),
 (4, 1, 1, 1, @student_a_future_1, '08:00', 'confirmed', '咽痛、低热', 'A004', NOW(), NOW(), NULL, NULL, NULL, NULL, '待就诊'),
 (5, 1, 2, 2, DATE_SUB(CURDATE(), INTERVAL 2 DAY), '09:00', 'cancelled', '运动时扭伤脚踝', 'B001', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 3 DAY), '09:00:00'), TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 3 DAY), '09:05:00'), TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 2 DAY), '08:00:00'), NULL, NULL, '学生行程冲突', '已取消'),
+(8, 1, 1, 1, @student_a_past_4, '16:00', 'completed', 'headache and mild fever after exercise', 'A005', TIMESTAMP(DATE_SUB(@student_a_past_4, INTERVAL 1 DAY), '15:10:00'), TIMESTAMP(DATE_SUB(@student_a_past_4, INTERVAL 1 DAY), '15:15:00'), NULL, TIMESTAMP(@student_a_past_4, '16:28:00'), NULL, NULL, 'completed seed history'),
+(9, 1, 1, 1, @student_a_past_5, '08:00', 'completed', 'stomach discomfort after late night meal', 'A006', TIMESTAMP(DATE_SUB(@student_a_past_5, INTERVAL 1 DAY), '09:20:00'), TIMESTAMP(DATE_SUB(@student_a_past_5, INTERVAL 1 DAY), '09:25:00'), NULL, TIMESTAMP(@student_a_past_5, '08:32:00'), NULL, NULL, 'completed seed history'),
 (6, 2, 3, 6, @student_b_past_1, '08:30', 'completed', '孩子咳嗽、轻度腹泻', 'C001', TIMESTAMP(DATE_SUB(@student_b_past_1, INTERVAL 1 DAY), '09:30:00'), TIMESTAMP(DATE_SUB(@student_b_past_1, INTERVAL 1 DAY), '09:35:00'), NULL, TIMESTAMP(@student_b_past_1, '09:05:00'), NULL, NULL, '门诊完成'),
+(10, 2, 3, 6, @student_b_past_2, '13:30', 'completed', 'follow-up cough with runny nose', 'C003', TIMESTAMP(DATE_SUB(@student_b_past_2, INTERVAL 1 DAY), '10:40:00'), TIMESTAMP(DATE_SUB(@student_b_past_2, INTERVAL 1 DAY), '10:45:00'), NULL, TIMESTAMP(@student_b_past_2, '14:05:00'), NULL, NULL, 'completed seed history'),
+(11, 2, 3, 6, @student_b_past_3, '08:30', 'completed', 'throat irritation and seasonal allergy', 'C004', TIMESTAMP(DATE_SUB(@student_b_past_3, INTERVAL 1 DAY), '11:15:00'), TIMESTAMP(DATE_SUB(@student_b_past_3, INTERVAL 1 DAY), '11:20:00'), NULL, TIMESTAMP(@student_b_past_3, '09:02:00'), NULL, NULL, 'completed seed history'),
 (7, 2, 3, 6, @student_b_future_1, '13:30', 'confirmed', '复诊咨询', 'C002', NOW(), NOW(), NULL, NULL, NULL, NULL, '待就诊');
 
 UPDATE `doctor_schedules`
@@ -438,26 +446,51 @@ INSERT INTO `appointment_status_logs` (`id`, `appointment_id`, `from_status`, `t
 (12, 6, 'pending', 'confirmed', '自动确认', TIMESTAMP(DATE_SUB(@student_b_past_1, INTERVAL 1 DAY), '09:35:00')),
 (13, 6, 'confirmed', 'in_progress', '开始接诊', TIMESTAMP(@student_b_past_1, '08:35:00')),
 (14, 6, 'in_progress', 'completed', '完成接诊', TIMESTAMP(@student_b_past_1, '09:05:00')),
+(16, 8, 'pending', 'confirmed', '自动确认', TIMESTAMP(DATE_SUB(@student_a_past_4, INTERVAL 1 DAY), '15:15:00')),
+(17, 8, 'confirmed', 'in_progress', '开始接诊', TIMESTAMP(@student_a_past_4, '16:05:00')),
+(18, 8, 'in_progress', 'completed', '完成接诊', TIMESTAMP(@student_a_past_4, '16:28:00')),
+(19, 9, 'pending', 'confirmed', '自动确认', TIMESTAMP(DATE_SUB(@student_a_past_5, INTERVAL 1 DAY), '09:25:00')),
+(20, 9, 'confirmed', 'in_progress', '开始接诊', TIMESTAMP(@student_a_past_5, '08:05:00')),
+(21, 9, 'in_progress', 'completed', '完成接诊', TIMESTAMP(@student_a_past_5, '08:32:00')),
+(22, 10, 'pending', 'confirmed', '自动确认', TIMESTAMP(DATE_SUB(@student_b_past_2, INTERVAL 1 DAY), '10:45:00')),
+(23, 10, 'confirmed', 'in_progress', '开始接诊', TIMESTAMP(@student_b_past_2, '13:35:00')),
+(24, 10, 'in_progress', 'completed', '完成接诊', TIMESTAMP(@student_b_past_2, '14:05:00')),
+(25, 11, 'pending', 'confirmed', '自动确认', TIMESTAMP(DATE_SUB(@student_b_past_3, INTERVAL 1 DAY), '11:20:00')),
+(26, 11, 'confirmed', 'in_progress', '开始接诊', TIMESTAMP(@student_b_past_3, '08:35:00')),
+(27, 11, 'in_progress', 'completed', '完成接诊', TIMESTAMP(@student_b_past_3, '09:02:00')),
 (15, 7, 'pending', 'confirmed', '自动确认', NOW());
 
 INSERT INTO `consultations` (`id`, `appointment_id`, `doctor_id`, `student_id`, `category`, `signs`, `conclusion`, `advice`, `created_at`) VALUES
 (1, 1, 1, 1, '上呼吸道感染', '38.2℃，咽部充血', '普通感冒伴低热', '多喝温水，注意休息，若持续高热请复诊。', TIMESTAMP(@student_a_past_1, '09:35:00')),
 (2, 2, 1, 1, '急性胃肠炎', '腹部轻压痛，无脱水体征', '胃肠功能紊乱', '清淡饮食，避免辛辣生冷，若腹泻加重请复诊。', TIMESTAMP(@student_a_past_2, '14:30:00')),
 (3, 3, 1, 1, '过敏性鼻炎', '鼻甲肿胀，结膜轻度充血', '季节性过敏性鼻炎', '减少接触过敏原，症状明显时规律服药。', TIMESTAMP(@student_a_past_3, '10:20:00')),
-(4, 6, 3, 2, '小儿普通感冒', '轻度咽红，偶有腹泻', '儿童上呼吸道感染', '补充水分，观察精神状态和食欲变化。', TIMESTAMP(@student_b_past_1, '09:00:00'));
+(4, 6, 3, 2, '小儿普通感冒', '轻度咽红，偶有腹泻', '儿童上呼吸道感染', '补充水分，观察精神状态和食欲变化。', TIMESTAMP(@student_b_past_1, '09:00:00')),
+(5, 8, 1, 1, 'Viral infection', '37.8C mild throat redness', 'Mild respiratory tract infection', 'Rest, hydrate, and monitor temperature.', TIMESTAMP(@student_a_past_4, '16:22:00')),
+(6, 9, 1, 1, 'Functional dyspepsia', 'Mild upper abdominal tenderness', 'Digestive discomfort after irregular meals', 'Light diet and regular meals for three days.', TIMESTAMP(@student_a_past_5, '08:25:00')),
+(7, 10, 3, 2, 'Common cold', 'Occasional cough and clear nasal discharge', 'Upper respiratory infection in recovery phase', 'Continue warm fluids and sleep early.', TIMESTAMP(@student_b_past_2, '13:58:00')),
+(8, 11, 3, 2, 'Allergic pharyngitis', 'Mild pharyngeal irritation without fever', 'Seasonal allergy related throat irritation', 'Avoid allergens and use medication as needed.', TIMESTAMP(@student_b_past_3, '08:56:00'));
 
 INSERT INTO `prescriptions` (`id`, `consultation_id`, `note`, `created_at`) VALUES
 (1, 1, '按医嘱服药 3 天', TIMESTAMP(@student_a_past_1, '09:36:00')),
 (2, 2, '清淡饮食为主，可暂不处方', TIMESTAMP(@student_a_past_2, '14:31:00')),
 (3, 3, '过敏季连续服用 5 天', TIMESTAMP(@student_a_past_3, '10:21:00')),
-(4, 4, '儿童按需服用', TIMESTAMP(@student_b_past_1, '09:01:00'));
+(4, 4, '儿童按需服用', TIMESTAMP(@student_b_past_1, '09:01:00')),
+(5, 5, 'Take medicine for 3 days', TIMESTAMP(@student_a_past_4, '16:24:00')),
+(6, 6, 'Use digestive support medicine as needed', TIMESTAMP(@student_a_past_5, '08:26:00')),
+(7, 7, 'Symptom relief for 3 days', TIMESTAMP(@student_b_past_2, '14:00:00')),
+(8, 8, 'Allergy medicine as needed for 5 days', TIMESTAMP(@student_b_past_3, '08:58:00'));
 
 INSERT INTO `prescription_items` (`id`, `prescription_id`, `medicine_id`, `name`, `dosage`, `quantity`, `unit`, `unit_price`, `total_price`) VALUES
 (1, 1, 1, '对乙酰氨基酚片', '每次1片，每日3次', 2, '盒', 28.50, 57.00),
 (2, 1, 2, '布洛芬缓释胶囊', '发热时每次1粒', 1, '盒', 16.00, 16.00),
 (3, 3, 5, '盐酸西替利嗪片', '每晚1片', 1, '盒', 18.50, 18.50),
 (4, 4, 1, '对乙酰氨基酚片', '体温超过38.5℃时每次半片', 1, '盒', 28.50, 28.50),
-(5, 4, 4, '蒙脱石散', '每日3次，每次1袋', 1, '盒', 12.50, 12.50);
+(5, 4, 4, '蒙脱石散', '每日3次，每次1袋', 1, '盒', 12.50, 12.50),
+(6, 5, 1, 'Acetaminophen Tablets', '1 tablet three times daily', 1, 'box', 28.50, 28.50),
+(7, 5, 2, 'Ibuprofen Sustained Capsules', '1 capsule when fever appears', 1, 'box', 16.00, 16.00),
+(8, 6, 4, 'Smectite Powder', '1 sachet twice daily', 1, 'box', 12.50, 12.50),
+(9, 7, 1, 'Acetaminophen Tablets', 'half tablet if needed', 1, 'box', 28.50, 28.50),
+(10, 8, 5, 'Cetirizine Tablets', '1 tablet every night', 1, 'box', 18.50, 18.50);
 
 INSERT INTO `documents` (`id`, `appointment_id`, `doc_type`, `file_path`, `file_name`, `created_at`) VALUES
 (1, 1, 'diagnosis', '/app/storage/docs/diagnosis_1_20260126152051.pdf', 'diagnosis_1_20260126152051.pdf', TIMESTAMP(@student_a_past_1, '09:37:00')),
@@ -467,7 +500,15 @@ INSERT INTO `documents` (`id`, `appointment_id`, `doc_type`, `file_path`, `file_
 (5, 3, 'diagnosis', '/app/storage/docs/diagnosis_34_20260201092842.pdf', 'diagnosis_34_20260201092842.pdf', TIMESTAMP(@student_a_past_3, '10:22:00')),
 (6, 3, 'prescription', '/app/storage/docs/prescription_34_20260201092842.pdf', 'prescription_34_20260201092842.pdf', TIMESTAMP(@student_a_past_3, '10:22:00')),
 (7, 6, 'diagnosis', '/app/storage/docs/diagnosis_46_20260307162123.pdf', 'diagnosis_46_20260307162123.pdf', TIMESTAMP(@student_b_past_1, '09:02:00')),
-(8, 6, 'prescription', '/app/storage/docs/prescription_46_20260307162123.pdf', 'prescription_46_20260307162123.pdf', TIMESTAMP(@student_b_past_1, '09:02:00'));
+(8, 6, 'prescription', '/app/storage/docs/prescription_46_20260307162123.pdf', 'prescription_46_20260307162123.pdf', TIMESTAMP(@student_b_past_1, '09:02:00')),
+(9, 8, 'diagnosis', '/app/storage/docs/diagnosis_A005_20260317100001.pdf', 'diagnosis_A005_20260317100001.pdf', TIMESTAMP(@student_a_past_4, '16:25:00')),
+(10, 8, 'prescription', '/app/storage/docs/prescription_A005_20260317100001.pdf', 'prescription_A005_20260317100001.pdf', TIMESTAMP(@student_a_past_4, '16:25:00')),
+(11, 9, 'diagnosis', '/app/storage/docs/diagnosis_A006_20260317100002.pdf', 'diagnosis_A006_20260317100002.pdf', TIMESTAMP(@student_a_past_5, '08:27:00')),
+(12, 9, 'prescription', '/app/storage/docs/prescription_A006_20260317100002.pdf', 'prescription_A006_20260317100002.pdf', TIMESTAMP(@student_a_past_5, '08:27:00')),
+(13, 10, 'diagnosis', '/app/storage/docs/diagnosis_C003_20260317100003.pdf', 'diagnosis_C003_20260317100003.pdf', TIMESTAMP(@student_b_past_2, '14:01:00')),
+(14, 10, 'prescription', '/app/storage/docs/prescription_C003_20260317100003.pdf', 'prescription_C003_20260317100003.pdf', TIMESTAMP(@student_b_past_2, '14:01:00')),
+(15, 11, 'diagnosis', '/app/storage/docs/diagnosis_C004_20260317100004.pdf', 'diagnosis_C004_20260317100004.pdf', TIMESTAMP(@student_b_past_3, '08:59:00')),
+(16, 11, 'prescription', '/app/storage/docs/prescription_C004_20260317100004.pdf', 'prescription_C004_20260317100004.pdf', TIMESTAMP(@student_b_past_3, '08:59:00'));
 
 INSERT INTO `inventory_movements` (`id`, `medicine_id`, `delta`, `reason`, `ref_type`, `ref_id`, `created_at`) VALUES
 (1, 1, 120, 'initial_seed', 'seed', NULL, NOW()),

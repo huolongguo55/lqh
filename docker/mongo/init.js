@@ -106,6 +106,10 @@ const visitA = daysAgo(60, 1, 35);
 const visitB = daysAgo(28, 6, 30);
 const visitC = daysAgo(8, 2, 20);
 const visitD = daysAgo(5, 1, 0);
+const visitE = daysAgo(20, 8, 22);
+const visitF = daysAgo(12, 0, 25);
+const visitG = daysAgo(18, 5, 58);
+const visitH = daysAgo(9, 0, 56);
 
 db.health_profiles.insertMany([
   {
@@ -267,6 +271,130 @@ db.medical_records.insertMany([
     ],
     fee_total: 41.0,
     created_at: visitD
+  },
+  {
+    appointment_id: 8,
+    student_id: 1,
+    doctor_id: 1,
+    department_id: 1,
+    visit_date: dateOnly(visitE),
+    time_slot: '16:00',
+    symptoms: 'headache and mild fever after exercise',
+    doctor_name: 'doctor',
+    department_name: 'Internal Medicine',
+    diagnosis_summary: {
+      category: 'Viral infection',
+      signs: '37.8C mild throat redness',
+      conclusion: 'Mild respiratory tract infection',
+      advice: 'Rest, hydrate, and monitor temperature.'
+    },
+    prescription_summary: [
+      {
+        name: 'Acetaminophen Tablets',
+        dosage: '1 tablet three times daily',
+        quantity: 1,
+        unit: 'box',
+        unit_price: 28.5,
+        total_price: 28.5
+      },
+      {
+        name: 'Ibuprofen Sustained Capsules',
+        dosage: '1 capsule when fever appears',
+        quantity: 1,
+        unit: 'box',
+        unit_price: 16.0,
+        total_price: 16.0
+      }
+    ],
+    fee_total: 44.5,
+    created_at: visitE
+  },
+  {
+    appointment_id: 9,
+    student_id: 1,
+    doctor_id: 1,
+    department_id: 1,
+    visit_date: dateOnly(visitF),
+    time_slot: '08:00',
+    symptoms: 'stomach discomfort after late night meal',
+    doctor_name: 'doctor',
+    department_name: 'Internal Medicine',
+    diagnosis_summary: {
+      category: 'Functional dyspepsia',
+      signs: 'Mild upper abdominal tenderness',
+      conclusion: 'Digestive discomfort after irregular meals',
+      advice: 'Light diet and regular meals for three days.'
+    },
+    prescription_summary: [
+      {
+        name: 'Smectite Powder',
+        dosage: '1 sachet twice daily',
+        quantity: 1,
+        unit: 'box',
+        unit_price: 12.5,
+        total_price: 12.5
+      }
+    ],
+    fee_total: 12.5,
+    created_at: visitF
+  },
+  {
+    appointment_id: 10,
+    student_id: 2,
+    doctor_id: 3,
+    department_id: 6,
+    visit_date: dateOnly(visitG),
+    time_slot: '13:30',
+    symptoms: 'follow-up cough with runny nose',
+    doctor_name: 'doctor_zhou',
+    department_name: 'Pediatrics',
+    diagnosis_summary: {
+      category: 'Common cold',
+      signs: 'Occasional cough and clear nasal discharge',
+      conclusion: 'Upper respiratory infection in recovery phase',
+      advice: 'Continue warm fluids and sleep early.'
+    },
+    prescription_summary: [
+      {
+        name: 'Acetaminophen Tablets',
+        dosage: 'half tablet if needed',
+        quantity: 1,
+        unit: 'box',
+        unit_price: 28.5,
+        total_price: 28.5
+      }
+    ],
+    fee_total: 28.5,
+    created_at: visitG
+  },
+  {
+    appointment_id: 11,
+    student_id: 2,
+    doctor_id: 3,
+    department_id: 6,
+    visit_date: dateOnly(visitH),
+    time_slot: '08:30',
+    symptoms: 'throat irritation and seasonal allergy',
+    doctor_name: 'doctor_zhou',
+    department_name: 'Pediatrics',
+    diagnosis_summary: {
+      category: 'Allergic pharyngitis',
+      signs: 'Mild pharyngeal irritation without fever',
+      conclusion: 'Seasonal allergy related throat irritation',
+      advice: 'Avoid allergens and use medication as needed.'
+    },
+    prescription_summary: [
+      {
+        name: 'Cetirizine Tablets',
+        dosage: '1 tablet every night',
+        quantity: 1,
+        unit: 'box',
+        unit_price: 18.5,
+        total_price: 18.5
+      }
+    ],
+    fee_total: 18.5,
+    created_at: visitH
   }
 ]);
 

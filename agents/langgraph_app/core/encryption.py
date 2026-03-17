@@ -8,12 +8,19 @@ class SettingsEncryptionError(RuntimeError):
     pass
 
 
+def _normalized_key(value: str) -> bytes:
+    normalized = value.strip()
+    if len(normalized) % 4 != 0:
+        normalized += "=" * (4 - len(normalized) % 4)
+    return normalized.encode("utf-8")
+
+
 def _cipher() -> Fernet:
     key = settings.SETTINGS_ENCRYPTION_KEY
     if not key:
         raise SettingsEncryptionError("SETTINGS_ENCRYPTION_KEY 未配置")
     try:
-        return Fernet(key.encode("utf-8"))
+        return Fernet(_normalized_key(key))
     except Exception as exc:
         raise SettingsEncryptionError("SETTINGS_ENCRYPTION_KEY 格式无效") from exc
 

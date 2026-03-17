@@ -4,7 +4,7 @@
       <PageHero
         eyebrow="Admin / Dashboard"
         title="管理运营总览"
-        description="结合真实后端统计入口和现有前端看板职责，展示医生、学生、药品与实时预警通道状态。"
+        description="结合真实后端统计入口和现有前端看板职责，展示医生、学生、药品与运营分析状态。"
       >
         <template #actions>
           <button class="button button--secondary" @click="loadDashboard">刷新看板</button>
@@ -18,7 +18,7 @@
         <article class="stat-card">
           <div class="stat-card__icon stat-card__icon--primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
             </svg>
           </div>
           <div class="stat-card__content">
@@ -31,10 +31,10 @@
         <article class="stat-card">
           <div class="stat-card__icon stat-card__icon--info">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
           </div>
           <div class="stat-card__content">
@@ -47,9 +47,9 @@
         <article class="stat-card">
           <div class="stat-card__icon stat-card__icon--success">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
           </div>
           <div class="stat-card__content">
@@ -62,21 +62,31 @@
         <article class="stat-card">
           <div class="stat-card__icon stat-card__icon--warning">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4.24 17.34l-1.24 2.66 2.66-1.24L18.5 4.42l-1.42-1.42L4.24 17.34z"/>
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M4.24 17.34l-1.24 2.66 2.66-1.24L18.5 4.42l-1.42-1.42L4.24 17.34z" />
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
           </div>
           <div class="stat-card__content">
             <span class="stat-card__label">预警通道</span>
-            <strong class="stat-card__value" :class="{
-              'status--connected': socketStore.status === 'connected',
-              'status--disconnected': socketStore.status === 'disconnected',
-              'status--connecting': socketStore.status === 'connecting'
-            }">{{ socketStore.status === 'connected' ? '已连接' : socketStore.status === 'connecting' ? '连接中' : '待机' }}</strong>
-            <span class="stat-card__trend" :class="{
-              'stat-card__trend--up': socketStore.status === 'connected',
-              'stat-card__trend--error': socketStore.status === 'disconnected'
-            }">{{ socketStore.status === 'connected' ? '实时接收预警' : '点击连接预警通道' }}</span>
+            <strong
+              class="stat-card__value"
+              :class="{
+                'status--connected': socketStore.status === 'connected',
+                'status--disconnected': socketStore.status === 'disconnected',
+                'status--connecting': socketStore.status === 'connecting'
+              }"
+            >
+              {{ socketStore.status === 'connected' ? '已连接' : socketStore.status === 'connecting' ? '连接中' : '待机' }}
+            </strong>
+            <span
+              class="stat-card__trend"
+              :class="{
+                'stat-card__trend--up': socketStore.status === 'connected',
+                'stat-card__trend--error': socketStore.status === 'disconnected'
+              }"
+            >
+              {{ socketStore.status === 'connected' ? '实时接收预警' : '点击连接预警通道' }}
+            </span>
           </div>
         </article>
       </section>
@@ -86,7 +96,7 @@
           <div class="panel-head">
             <div>
               <h3>资源负荷趋势</h3>
-              <p class="dashboard-muted">图表承接现有 ECharts 视觉职责，数据来自实时实体数量与展示型趋势。 </p>
+              <p class="dashboard-muted">图表承接现有 ECharts 看板职责，数据来自实时实体数量与展示型趋势。</p>
             </div>
           </div>
           <BaseChart :option="chartOption" />
@@ -113,13 +123,12 @@
         </article>
       </section>
 
-      <!-- 运营统计图表 -->
       <section class="dashboard__charts">
         <article class="glass-card panel stack">
           <div class="panel-head">
             <div>
               <h3>药品消耗与疾病关联</h3>
-              <p class="dashboard-muted">热力图展示不同疾病对各药品的消耗量分布</p>
+              <p class="dashboard-muted">热力图展示不同疾病对各药品的消耗量分布。</p>
             </div>
           </div>
           <MedicineDiseaseChart
@@ -134,7 +143,7 @@
             <div class="panel-head">
               <div>
                 <h3>药品消耗与季节趋势</h3>
-                <p class="dashboard-muted">按真实药品名称聚合的月度消耗趋势（展示本年消耗量 Top 5，数据截止至本年当前时段）</p>
+                <p class="dashboard-muted">按真实药品名称聚合的月度消耗趋势，展示本年消耗量较高的药品。</p>
               </div>
             </div>
             <MedicineSeasonChart
@@ -148,7 +157,7 @@
             <div class="panel-head">
               <div>
                 <h3>疾病与季节分布</h3>
-                <p class="dashboard-muted">各月份不同疾病发病趋势（数据截止至本年当前时段）</p>
+                <p class="dashboard-muted">各月份不同疾病发病趋势分布，数据截至当前年度时段。</p>
               </div>
             </div>
             <DiseaseSeasonChart
@@ -158,35 +167,6 @@
             />
           </article>
         </div>
-      </section>
-
-      <section class="glass-card panel stack">
-        <div class="panel-head">
-          <div>
-            <h3>实时预警消息</h3>
-            <p class="dashboard-muted">当前只保留 WebSocket 接入与消息展示，不扩展新的后端协议。</p>
-          </div>
-          <div class="toolbar">
-            <button class="button button--secondary" @click="socketStore.disconnect">断开连接</button>
-          </div>
-        </div>
-        <table v-if="socketStore.messages.length" class="data-table">
-          <thead>
-            <tr>
-              <th>Topic</th>
-              <th>接收时间</th>
-              <th>Payload</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="message in socketStore.messages" :key="message.received_at">
-              <td>{{ message.topic }}</td>
-              <td>{{ formatDateTime(message.received_at) }}</td>
-              <td class="payload-cell">{{ JSON.stringify(message.payload) }}</td>
-            </tr>
-          </tbody>
-        </table>
-        <div v-else class="empty-state">暂无预警消息，连接后会在此滚动显示。</div>
       </section>
     </div>
   </div>
@@ -207,7 +187,6 @@ import { medicineService } from '@/services/http/medicine'
 import { adminDashboardService } from '@/services/http/adminDashboard'
 import type { AdminOperationChartsResponse } from '@/services/http/adminDashboard'
 import { useSocketStore } from '@/stores/socket'
-import { formatDateTime } from '@/utils/format'
 
 const socketStore = useSocketStore()
 const errorMessage = ref('')
@@ -291,11 +270,6 @@ onMounted(() => {
   gap: 16px;
 }
 
-.payload-cell {
-  max-width: 420px;
-  word-break: break-all;
-}
-
 .list-block {
   list-style: none;
   margin: 0;
@@ -322,7 +296,6 @@ onMounted(() => {
   color: var(--muted);
 }
 
-/* Stats Grid - Matching Dashboard Design */
 .dashboard__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -423,7 +396,6 @@ onMounted(() => {
   color: var(--text-secondary);
 }
 
-/* Responsive */
 @media (max-width: 1200px) {
   .dashboard__stats {
     grid-template-columns: repeat(2, 1fr);
