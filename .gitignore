@@ -1,0 +1,24 @@
+.codex_tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Java
+backend-spring/target/
+
+# Node
+frontend-spring/node_modules/
+frontend-spring/dist/
+
+# Environment
+.env
+
+# Local planning artifacts
+docs/superpowers/plans/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
